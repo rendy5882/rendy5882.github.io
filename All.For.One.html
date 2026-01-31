@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendy_5882 | Linktree</title>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts untuk Tampilan Lebih Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        /* Container Utama - Lebih Elegan */
+        .linktree-wrapper {
+            width: 100%;
+            max-width: 520px;
+            background-color: #000;
+            border-radius: 20px;
+            border: 3px solid #ff1a1a;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 26, 26, 0.3);
+        }
+
+        /* Header dengan Efek Gradien */
+        .header-banner {
+            background: linear-gradient(135deg, #ff1a1a 0%, #cc0000 100%);
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Profil Section - Gambar Sudah Diperbarui */
+        .profile-container {
+            padding: 35px 25px 25px;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ff1a1a;
+            object-fit: cover;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 26, 26, 0.5);
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        .display-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff1a1a;
+            margin-bottom: 5px;
+        }
+
+        .user-handle {
+            font-size: 16px;
+            font-weight: 500;
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 450px;
+            margin: 0 auto 25px;
+            color: #e0e0e0;
+        }
+
+        /* Tombol Sosial Media Kecil di Atas Link Utama */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #1a1a1a;
+            border: 1px solid #ff1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff1a1a;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #ff1a1a;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255, 26, 26, 0.4);
+        }
+
+        /* Link Buttons - Lebih Profesional */
+        .links-container {
+            padding: 0 25px 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-btn {
+            padding: 17px 20px;
+            background-color: #1a1a1a;
+            border: 2px solid #ff1a1a;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        /* Tambahan: Tombol Saweria jadi lebih menonjol */
+        .link-btn.saweria-btn {
+            background-color: #ff1a1a;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .link-btn.saweria-btn:hover {
+            background-color: #ff4d4d;
+            box-shadow: 0 8px 20px rgba(255, 26, 26, 0.6);
+        }
+
+        .link-btn:hover {
+            background-color: #ff1a1a;
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 26, 26, 0.4);
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-icon {
+            font-size: 22px;
+        }
+
+        .link-right {
+            font-size: 18px;
+        }
+
+        /* Tambahan: Teks Email di Bawah Tombol */
+        .email-note {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer dengan Informasi Tambahan */
+        .footer {
+            background-color: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #ff1a1a;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #cccccc;
+        }
+
+        .footer-update {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 5px;
+        }
+
+        /* Responsif untuk Semua Layar */
+        @media (max-width: 420px) {
+            .display-name {
+                font-size: 20px;
+            }
+            .link-btn {
+                font-size: 14px;
+                padding: 15px;
+            }
+            .profile-pic {
+                width: 130px;
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="linktree-wrapper">
+        <!-- Header Banner -->
+        <div class="header-banner">RENDY_5882 • SEMUA LINK DISINI</div>
+
+        <!-- Profil Section - Link Gambar Sudah Dimasukkan -->
+        <div class="profile-container">
+            <img src="https://github.com/user-attachments/assets/ec01dcb8-9aba-49ee-80e2-46b65cd4dffd" alt="Profil Rendy_5882" class="profile-pic">
+            <div class="display-name">Rendy</div>
+            <div class="user-handle">@Rendy_5882</div>
+            <p class="bio">Hai semua! Jangan lupa dukung konten saya dengan Follow & Subscribe ya! 🎉 Semoga konten saya bisa bermanfaat buat kalian semua!</p>
+
+            <!-- Tombol Sosial Media Kecil -->
+            <div class="social-links">
+                <a href="https://www.instagram.com/rendy_58822?igsh=NWRudm5wcTZ6ZGx6" class="social-icon" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@rendy_5882?_r=1&_t=ZS-93WUuu0MHdA" class="social-icon" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.youtube.com/@RendyAlfiansyah-h4u" class="social-icon" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1D2UKJqPEY/" class="social-icon" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <!-- Ikon Email dengan Link ke Halaman Gmail -->
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=rendy.acount.pribadi@gmail.com" class="social-icon" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Link Utama - Saweria di Paling Atas -->
+        <div class="links-container">
+            <!-- Tombol Saweria Paling Atas & Lebih Menonjol -->
+            <a href="#" class="link-btn saweria-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fas fa-coffee btn-icon"></i>
+                    <span>Saweria - Dukung Saya Secara Finansial</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="#" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fas fa-globe btn-icon"></i>
+                    <span>Website Resmi Saya</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/@rendy_5882?_r=1&_t=ZS-93WUuu0MHdA" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fab fa-tiktok btn-icon"></i>
+                    <span>TikTok - Video Konten Saya</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="#" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fas fa-play-circle btn-icon"></i>
+                    <span>Snack Video - Konten Pendek</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/rendy_58822?igsh=NWRudm5wcTZ6ZGx6" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fab fa-instagram btn-icon"></i>
+                    <span>Instagram - Foto & Update Terbaru</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://www.facebook.com/share/1D2UKJqPEY/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fab fa-facebook btn-icon"></i>
+                    <span>Facebook - Komunitas Kita</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/@RendyAlfiansyah-h4u" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fab fa-youtube btn-icon"></i>
+                    <span>YouTube - Video Panjang Saya</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://whatsapp.com/channel/0029Vb7BJml9mrGUDqWEot1a" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fab fa-whatsapp btn-icon"></i>
+                    <span>WhatsApp - Saluran Update</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Tombol Email dengan Link ke Gmail Web -->
+            <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=rendy.acount.pribadi@gmail.com" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-left">
+                    <i class="fas fa-envelope btn-icon"></i>
+                    <span>Email - Masukan & Kritik</span>
+                </div>
+                <div class="link-right">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+            <!-- Petunjuk Email Manual -->
+            <p class="email-note">Atau kirim ke: rendy.acount.pribadi@gmail.com</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-text">© 2026 Rendy_5882 - Semua Hak Dilindungi</p>
+            <p class="footer-update">Diperbarui pada: 01 Februari 2026</p>
+        </div>
+    </div>
+</body>
+  </html>
+  
